@@ -363,3 +363,71 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
   pointer-events: none;
 }
 .panel .icon svg { display: block; width: 100%; height: auto; }
+/* =====================================================================
+   EASTER EGG — animazione trasparente sopra le impostazioni
+   ===================================================================== */
+.egg-trigger { height: 1px; }
+#egg {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; overflow: hidden;
+}
+#egg .egg-svg {
+  width: min(52vw, 230px); overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .6));
+  animation: egg-in .4s ease-out both, egg-shake .08s linear 3.1s 11, egg-hide .05s linear 4s forwards;
+}
+#egg .egg-liquid {
+  transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0);
+  animation: egg-fill 1.3s ease-in-out .5s forwards;
+}
+#egg .egg-rag {
+  transform: translateY(-140px); opacity: 0;
+  animation: egg-rag .6s cubic-bezier(.3, 1.4, .5, 1) 1.9s forwards;
+}
+#egg .egg-flame-grow, #egg .egg-flame-ign, #egg .egg-flame-flk { transform-box: fill-box; transform-origin: 50% 100%; }
+#egg .egg-flame-ign  { transform: scale(0); animation: egg-ignite .3s ease-out 2.6s forwards; }
+#egg .egg-flame-flk  { animation: egg-flicker .11s ease-in-out infinite alternate; }
+#egg .egg-flame-grow { animation: egg-grow 1.1s ease-in 2.95s forwards; }
+#egg .egg-boom {
+  position: absolute; left: 50%; top: 50%;
+  width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  background: radial-gradient(circle, #FFF 0%, #FFE066 22%, #FF8C1A 45%, #D62828 64%, rgba(214, 40, 40, 0) 70%);
+  transform: scale(0); opacity: 0;
+  animation: egg-boom 1.1s ease-out 4s forwards;
+}
+#egg::before {
+  content: ""; position: absolute; inset: 0; background: #FFF; opacity: 0;
+  animation: egg-flash .5s ease-out 4s;
+}
+#egg .egg-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 7%; text-align: center;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(20px, 6.4vw, 36px); font-weight: 900; line-height: 1.35; letter-spacing: .03em;
+  color: #39FF88;
+  text-shadow: 2px 0 #FF2A6D, -2px 0 #05D9E8, 0 0 10px #000, 0 0 3px #000;
+}
+#egg.txt .egg-text { animation: egg-jitter .12s steps(2) infinite, egg-txt-flicker 6s steps(1) forwards; }
+#egg.txt::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(57, 255, 136, .07) 0 2px, transparent 2px 4px);
+  animation: egg-txt-flicker 6s steps(1) forwards;
+}
+
+@keyframes egg-in      { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes egg-fill    { to { transform: scaleY(1); } }
+@keyframes egg-rag     { to { transform: translateY(0); opacity: 1; } }
+@keyframes egg-ignite  { to { transform: scale(1); } }
+@keyframes egg-flicker { from { transform: scale(.92, 1.06) rotate(-3deg); } to { transform: scale(1.06, .94) rotate(3deg); } }
+@keyframes egg-grow    { to { transform: scale(2.6); } }
+@keyframes egg-shake   { 0% { transform: translate(0, 0); } 25% { transform: translate(-5px, 2px); } 50% { transform: translate(4px, -3px); } 75% { transform: translate(-3px, -2px); } 100% { transform: translate(0, 0); } }
+@keyframes egg-hide    { to { opacity: 0; } }
+@keyframes egg-boom    { 0% { transform: scale(0); opacity: 1; } 55% { transform: scale(55); opacity: 1; } 100% { transform: scale(70); opacity: 0; } }
+@keyframes egg-flash   { 0% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes egg-jitter  { 0% { transform: translate(0, 0); } 50% { transform: translate(-2px, 1px); } 100% { transform: translate(2px, -1px); } }
+@keyframes egg-txt-flicker {
+  0% { opacity: 1; } 4% { opacity: .2; } 7% { opacity: 1; } 12% { opacity: .4; } 15% { opacity: 1; }
+  88% { opacity: 1; } 91% { opacity: .2; } 94% { opacity: 1; } 97% { opacity: .3; } 100% { opacity: 0; }
+}
