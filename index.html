@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Installazione">
+  <title>Audio Installation Controller</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SCHERMATA INIZIALE ============ -->
+  <section id="start" class="start">
+    <h1 class="start-title">AUDIO INSTALLATION CONTROLLER</h1>
+
+    <ul id="load-list" class="load-list" aria-live="polite">
+      <li><span class="sw sw1"></span><span>Pannello 1</span><b data-load="0">caricamento…</b></li>
+      <li><span class="sw sw2"></span><span>Pannello 2</span><b data-load="1">caricamento…</b></li>
+      <li><span class="sw sw3"></span><span>Pannello 3</span><b data-load="2">caricamento…</b></li>
+    </ul>
+
+    <button id="btn-start" class="start-btn" type="button">AVVIA INSTALLAZIONE</button>
+
+    <div class="notes">
+      <p>Collega le cuffie Bluetooth dalle impostazioni del telefono <b>prima</b> di avviare. L'app usa l'uscita audio scelta dal sistema.</p>
+      <p>Tieni l'app <b>aperta e in primo piano</b>. Con lo schermo bloccato o l'app in background l'audio potrebbe interrompersi.</p>
+      <p id="ios-note" hidden>iPhone: se non senti nulla, controlla che il telefono non sia in modalità silenziosa.</p>
+    </div>
+    <p id="fatal" class="fatal" hidden></p>
+  </section>
+
+  <!-- ============ CONTROLLER ============ -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <h1>AUDIO INSTALLATION CONTROLLER</h1>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Impostazioni audio">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M19.4 13c.04-.33.06-.66.06-1s-.02-.67-.06-1l2.1-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.6-.22l-2.49 1a7.3 7.3 0 0 0-1.73-1l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.62.25-1.2.59-1.73 1l-2.49-1a.5.5 0 0 0-.6.22l-2 3.46a.5.5 0 0 0 .12.64L4.6 11c-.04.33-.06.67-.06 1s.02.67.06 1l-2.1 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.38.3.6.22l2.49-1c.53.41 1.11.75 1.73 1l.38 2.65c.04.24.25.42.49.42h4c.24 0 .45-.18.49-.42l.38-2.65c.62-.25 1.2-.59 1.73-1l2.49 1c.22.08.48 0 .6-.22l2-3.46a.5.5 0 0 0-.12-.64L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      <div class="status-line"><span id="status-dot" class="dot"></span><span id="status-text">PRONTO</span></div>
+      <div id="fade-bar" class="fade-bar" hidden><div id="fade-fill" class="fade-fill"></div></div>
+    </div>
+
+    <div id="banner" class="banner" hidden>
+      <p id="banner-text"></p>
+      <button id="banner-btn" class="banner-btn" type="button">OK</button>
+    </div>
+
+    <main class="panels">
+      <button class="panel p1" data-panel="0" type="button">
+        <span class="num">1</span>
+        <span class="info">
+          <span class="badge">▶ SELEZIONATO</span>
+          <span class="state">—</span>
+          <span class="name">—</span>
+          <span class="time">—</span>
+        </span>
+        <span class="level" aria-hidden="true"><i></i></span>
+        <span class="prog" aria-hidden="true"></span>
+      </button>
+      <button class="panel p2" data-panel="1" type="button">
+        <span class="num">2</span>
+        <span class="info">
+          <span class="badge">▶ SELEZIONATO</span>
+          <span class="state">—</span>
+          <span class="name">—</span>
+          <span class="time">—</span>
+        </span>
+        <span class="level" aria-hidden="true"><i></i></span>
+        <span class="prog" aria-hidden="true"></span>
+      </button>
+      <button class="panel p3" data-panel="2" type="button">
+        <span class="num">3</span>
+        <span class="info">
+          <span class="badge">▶ SELEZIONATO</span>
+          <span class="state">—</span>
+          <span class="name">—</span>
+          <span class="time">—</span>
+        </span>
+        <span class="level" aria-hidden="true"><i></i></span>
+        <span class="prog" aria-hidden="true"></span>
+      </button>
+    </main>
+
+    <button id="btn-stop" class="stop" type="button">STOP</button>
+    <p id="wake-info" class="wake-info"></p>
+  </div>
+
+  <!-- ============ IMPOSTAZIONI ============ -->
+  <section id="settings" class="sheet" hidden>
+    <header class="sheet-head">
+      <h2>IMPOSTAZIONI AUDIO</h2>
+      <button id="btn-close-settings" class="close-btn" type="button">CHIUDI</button>
+    </header>
+
+    <div class="sheet-body">
+      <h3>Dissolvenze</h3>
+      <div class="row">
+        <span class="row-label">Durata crossfade tra pannelli</span>
+        <div class="stepper">
+          <button type="button" data-step="crossfade" data-delta="-0.5" aria-label="Diminuisci crossfade">−</button>
+          <output id="out-crossfade">2.0 s</output>
+          <button type="button" data-step="crossfade" data-delta="0.5" aria-label="Aumenta crossfade">+</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="row-label">Durata dissolvenza STOP</span>
+        <div class="stepper">
+          <button type="button" data-step="stopFade" data-delta="-0.5" aria-label="Diminuisci dissolvenza stop">−</button>
+          <output id="out-stopFade">2.0 s</output>
+          <button type="button" data-step="stopFade" data-delta="0.5" aria-label="Aumenta dissolvenza stop">+</button>
+        </div>
+      </div>
+
+      <h3>Volume delle tracce</h3>
+      <div class="row vol"><label for="vol-0" class="row-label">Pannello 1</label><input type="range" id="vol-0" data-vol="0" min="0" max="100" step="1"><output id="out-vol-0">100%</output></div>
+      <div class="row vol"><label for="vol-1" class="row-label">Pannello 2</label><input type="range" id="vol-1" data-vol="1" min="0" max="100" step="1"><output id="out-vol-1">100%</output></div>
+      <div class="row vol"><label for="vol-2" class="row-label">Pannello 3</label><input type="range" id="vol-2" data-vol="2" min="0" max="100" step="1"><output id="out-vol-2">100%</output></div>
+
+      <h3>File audio</h3>
+      <p class="hint">Formati: MP3, WAV, M4A, AAC (e altri solo se il browser riesce a decodificarli). Il file viene verificato prima di sostituire quello attuale.</p>
+
+      <div class="file-card" data-file-panel="0">
+        <div class="file-info"><b class="file-title"><span class="sw sw1"></span>Pannello 1</b><span class="file-name"></span><span class="file-meta"></span><span class="file-msg"></span></div>
+        <button type="button" class="btn-load">CARICA AUDIO PANNELLO 1</button>
+        <button type="button" class="btn-reset">RIPRISTINA AUDIO PREDEFINITO</button>
+        <input type="file" class="file-input" accept="audio/*,.mp3,.wav,.m4a,.aac,.mp4,.ogg,.oga,.opus,.flac" hidden>
+      </div>
+      <div class="file-card" data-file-panel="1">
+        <div class="file-info"><b class="file-title"><span class="sw sw2"></span>Pannello 2</b><span class="file-name"></span><span class="file-meta"></span><span class="file-msg"></span></div>
+        <button type="button" class="btn-load">CARICA AUDIO PANNELLO 2</button>
+        <button type="button" class="btn-reset">RIPRISTINA AUDIO PREDEFINITO</button>
+        <input type="file" class="file-input" accept="audio/*,.mp3,.wav,.m4a,.aac,.mp4,.ogg,.oga,.opus,.flac" hidden>
+      </div>
+      <div class="file-card" data-file-panel="2">
+        <div class="file-info"><b class="file-title"><span class="sw sw3"></span>Pannello 3</b><span class="file-name"></span><span class="file-meta"></span><span class="file-msg"></span></div>
+        <button type="button" class="btn-load">CARICA AUDIO PANNELLO 3</button>
+        <button type="button" class="btn-reset">RIPRISTINA AUDIO PREDEFINITO</button>
+        <input type="file" class="file-input" accept="audio/*,.mp3,.wav,.m4a,.aac,.mp4,.ogg,.oga,.opus,.flac" hidden>
+      </div>
+      <p id="storage-info" class="hint"></p>
+
+      <h3>Schermo e sicurezza</h3>
+      <label class="toggle"><input type="checkbox" id="opt-wake"><span>Mantieni lo schermo acceso</span></label>
+      <p id="wake-detail" class="hint"></p>
+      <label class="toggle"><input type="checkbox" id="opt-guard"><span>Ferma l'audio se il sistema interrompe l'uscita (cuffie scollegate, chiamata, altra app)</span></label>
+      <p class="hint">Funziona solo se il browser segnala l'evento: su Android con Chrome di solito avviene, ma non è garantito su tutti i telefoni.</p>
+
+      <h3>Uscita audio e Bluetooth</h3>
+      <p class="hint">L'app non sceglie le cuffie da sola: suona sull'uscita impostata dal telefono. Collega le cuffie dalle impostazioni Bluetooth del telefono, poi avvia l'installazione.</p>
+
+      <h3>Registro eventi</h3>
+      <ol id="log" class="log"></ol>
+      <p class="hint version">Versione <span id="app-version"></span></p>
+    </div>
+  </section>
+
+  <!-- ============ CONFERMA ============ -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="m-cancel">ANNULLA</button>
+        <button id="modal-ok" type="button" class="m-ok">CONFERMA</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
