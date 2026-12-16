@@ -12,13 +12,13 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
   <!-- ============ SCHERMATA INIZIALE ============ -->
   <section id="start" class="start">
-    <h1 class="start-title">AUDIO INSTALLATION CONTROLLER</h1>
+    <h1 class="start-title">CONTROLLER AUDIO</h1>
 
     <ul id="load-list" class="load-list" aria-live="polite">
       <li><span class="sw sw1"></span><span>Pannello 1</span><b data-load="0">caricamento…</b></li>
@@ -29,9 +29,10 @@
     <button id="btn-start" class="start-btn" type="button">AVVIA</button>
 
     <div class="notes">
-      <p>Collega le cuffie Bluetooth dalle impostazioni del telefono <b>prima</b> di avviare. L'app usa l'uscita audio scelta dal sistema.</p>
-      <p>Tieni l'app <b>aperta e in primo piano</b>. Con lo schermo bloccato o l'app in background l'audio potrebbe interrompersi.</p>
-      <p id="ios-note" hidden>iPhone: se non senti nulla, controlla che il telefono non sia in modalità silenziosa.</p>
+      <p>Collega le cuffie dalle impostazioni del telefono e attendi che i pannelli siano pronti <b>prima</b> di avviare. </p>
+      <p>Tieni l'app <b>aperta</b>. Con lo schermo bloccato l'audio potrebbe interrompersi.</p>
+      <p>Clicca i pulsanti corrispondenti ad ogni pannello durante l'esperienza. Puoi farlo in <b>qualsiasi</b> momento.</p>
+      <p id="ios-note" hidden>iPhone: se non senti nulla, controlla che il telefono non sia in modalità silenziosa. Inoltre, basta cacciare soldi per Apple, a meno che tu non abbia un guilty pleasure per l'obsolescenza programmata</p>
     </div>
     <p id="fatal" class="fatal" hidden></p>
   </section>
@@ -181,6 +182,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
