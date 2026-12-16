@@ -1097,3 +1097,67 @@ window.AIC = {
 };
 
 init();
+/* =====================================================================
+   EASTER EGG — parte quando si scorre fino in fondo alle impostazioni
+   ===================================================================== */
+(function () {
+  const FRASE = "L'ambientalismo senza lotta di classe è giardinaggio";
+  const trigger = document.getElementById('egg-trigger');
+  const root = document.querySelector('#settings .sheet-body');
+  if (!trigger || !root || !('IntersectionObserver' in window)) return;
+
+  let playing = false;
+  let armed = true;
+  new IntersectionObserver((entries) => {
+    const visible = entries[0].isIntersecting;
+    if (visible && armed && !playing) { armed = false; playEgg(); }
+    if (!visible) armed = true;           // si riattiva risalendo e riscendendo
+  }, { root: root, threshold: 1 }).observe(trigger);
+
+  function playEgg() {
+    playing = true;
+    const box = document.createElement('div');
+    box.id = 'egg';
+    box.innerHTML = `
+      <svg class="egg-svg" viewBox="0 -70 200 350" aria-hidden="true">
+        <defs>
+          <clipPath id="egg-clip">
+            <path d="M88 60H112V105C112 120 140 125 140 145V262Q140 272 130 272H70Q60 272 60 262V145C60 125 88 120 88 105Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#egg-clip)">
+          <rect class="egg-liquid" x="55" y="128" width="90" height="148" fill="#D98A1C"/>
+        </g>
+        <path d="M88 60H112V105C112 120 140 125 140 145V262Q140 272 130 272H70Q60 272 60 262V145C60 125 88 120 88 105Z"
+              fill="rgba(200,230,255,.12)" stroke="#CFE8FF" stroke-width="3" stroke-linejoin="round"/>
+        <g class="egg-rag">
+          <path d="M94 80L94 30L87 12L97 21L101 4L105 21L114 10L106 32L106 80Z" fill="#EFE6D2" stroke="#B9A98A" stroke-width="1.5"/>
+        </g>
+        <g class="egg-flame-grow"><g class="egg-flame-ign"><g class="egg-flame-flk">
+          <path d="M101 -58C118 -30 124 -10 101 12C78 -10 84 -30 101 -58Z" fill="#FF6A00"/>
+          <path d="M101 -32C111 -16 113 -4 101 8C89 -4 91 -16 101 -32Z" fill="#FFD23F"/>
+        </g></g></g>
+      </svg>
+      <div class="egg-boom"></div>
+      <div class="egg-text"></div>`;
+    document.body.appendChild(box);
+    const txt = box.querySelector('.egg-text');
+    setTimeout(() => { box.classList.add('txt'); scramble(txt, FRASE); }, 4600);
+    setTimeout(() => { box.remove(); playing = false; }, 10600);
+  }
+
+  function scramble(el, frase) {
+    const simboli = '!<>-_/\\[]{}=+*^?#01';
+    let frame = 0;
+    const timer = setInterval(() => {
+      frame++;
+      let out = '';
+      for (let i = 0; i < frase.length; i++) {
+        if (frase[i] === ' ' || frame * 2 > 6 + i) out += frase[i];
+        else out += simboli[Math.floor(Math.random() * simboli.length)];
+      }
+      el.textContent = out;
+      if (frame * 2 > 6 + frase.length) clearInterval(timer);
+    }, 40);
+  }
+})();
