@@ -1102,7 +1102,7 @@ init();
    EASTER EGG — parte quando si scorre fino in fondo alle impostazioni
    ===================================================================== */
 (function () {
-  const FRASE = "L'ambientalismo senza lotta di classe è giardinaggio";
+  const FRASE = "L'ECOLOGIA SENZA LOTTA DI CLASSE È GIARDINAGGIO/n- Chico Mendes";
   const trigger = document.getElementById('egg-trigger');
   const root = document.querySelector('#settings .sheet-body');
   if (!trigger || !root || !('IntersectionObserver' in window)) return;
