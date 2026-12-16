@@ -1059,6 +1059,7 @@ function init() {
   loadSettings();
   setText($('app-version'), CONFIG.version);
   if (isIOS) $('ios-note').hidden = false;
+     $('ios-note').addEventListener('click', () => { $('ios-note').hidden = true; });
   bindUI();
   setupKeepAlive();
 
