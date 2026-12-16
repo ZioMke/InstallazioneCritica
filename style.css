@@ -359,7 +359,7 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
 .panel .icon {
   position: absolute; left: 50%; top: 50%;
   transform: translate(-50%, -50%);
-  width: 34%; max-width: 110px;
+  width: 24%; max-width: 80px;
   pointer-events: none;
 }
 .panel .icon svg { display: block; width: 100%; height: auto; }
