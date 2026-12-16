@@ -19,7 +19,7 @@
   --warn: #F2B544;
   --err: #FF6B5E;
 }
-
+.panel .time, .panel .prog { display: none !important; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 
