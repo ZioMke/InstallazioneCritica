@@ -1154,7 +1154,7 @@ init();
       frame++;
       let out = '';
       for (let i = 0; i < frase.length; i++) {
-        if (frase[i] === ' ' || frame * 2 > 6 + i) out += frase[i];
+        if (frase[i] === ' ' || frase[i] === '\n' || frame * 2 > 6 + i) out += frase[i];
         else out += simboli[Math.floor(Math.random() * simboli.length)];
       }
       el.textContent = out;
