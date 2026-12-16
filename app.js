@@ -775,9 +775,6 @@ function renderStatus(now) {
     $('fade-fill').style.width = Math.round(fade * 100) + '%';
   }
 }
-
-function renderLoad() {
-  for (const tr of tracks) {
     /* Effetto "decodifica": simboli casuali che si trasformano in una parola */
 function hackReveal(el, word) {
   if (el.dataset.done === word) return;       // già mostrata: non ripetere
@@ -807,7 +804,6 @@ function renderLoad() {
     else if (tr.load === 'error') { b.className = 'err'; hackReveal(b, 'errore'); }
     else { setText(b, 'caricamento'); b.className = 'loading'; }
   }
-}
 }
 
 /* --- banner --- */
