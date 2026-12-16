@@ -431,3 +431,37 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
   0% { opacity: 1; } 4% { opacity: .2; } 7% { opacity: 1; } 12% { opacity: .4; } 15% { opacity: 1; }
   88% { opacity: 1; } 91% { opacity: .2; } 94% { opacity: 1; } 97% { opacity: .3; } 100% { opacity: 0; }
 }
+/* Avviso iPhone in stile avviso di sistema Apple, dal basso */
+#ios-note {
+  position: fixed;
+  left: 12px; right: 12px;
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  z-index: 50;
+  padding: 18px 18px 0;
+  border-radius: 14px;
+  background: rgba(44, 44, 46, .82);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  color: #fff;
+  font-family: -apple-system, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  transform: translateY(150%);
+  animation: ios-su .55s cubic-bezier(.2, .9, .3, 1.15) .8s forwards;
+}
+/* Pulsante "Chiudi" come negli avvisi iOS */
+#ios-note::after {
+  content: "Chiudi";
+  display: block;
+  margin: 16px -18px 0;
+  padding: 12px 0 13px;
+  border-top: .5px solid rgba(255, 255, 255, .22);
+  font-size: 17px;
+  font-weight: 600;
+  color: #0A84FF;
+}
+#ios-note:active::after { background: rgba(255, 255, 255, .08); }
+@keyframes ios-su { to { transform: translateY(0); } }
