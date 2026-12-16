@@ -325,3 +325,32 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
   animation: cursore 0.8s steps(1) infinite;
 }
 @keyframes cursore { 50% { opacity: 0; } }
+/* Scritta "RESET CONFERMATO" in stile hacker */
+#reset-flash {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .85);
+  pointer-events: none;
+  animation: rf-flicker 1.6s steps(1) forwards;
+}
+#reset-flash::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(57, 255, 136, .08) 0 2px, transparent 2px 4px);
+}
+.rf-text {
+  position: relative;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(20px, 7vw, 40px);
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: #39FF88;
+  text-shadow: 2px 0 #ff2a6d, -2px 0 #05d9e8;
+  animation: rf-jitter .12s steps(2) infinite;
+}
+@keyframes rf-flicker {
+  0% { opacity: 1; } 6% { opacity: .2; } 10% { opacity: 1; } 18% { opacity: .5; } 22% { opacity: 1; }
+  85% { opacity: 1; } 90% { opacity: .3; } 94% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes rf-jitter {
+  0% { transform: translate(0, 0); } 50% { transform: translate(-2px, 1px); } 100% { transform: translate(2px, -1px); }
+}
