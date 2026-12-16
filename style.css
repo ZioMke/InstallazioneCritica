@@ -313,3 +313,15 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
   .stop { min-height: 66px; font-size: 26px; }
   .topbar h1 { font-size: 13px; }
 }
+/* Stato di caricamento in stile terminale */
+.load-list b {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  min-width: 8.5em;
+  text-align: right;
+}
+.load-list b.ok { color: #39FF88; }
+.load-list b.loading::after {
+  content: "_";
+  animation: cursore 0.8s steps(1) infinite;
+}
+@keyframes cursore { 50% { opacity: 0; } }
