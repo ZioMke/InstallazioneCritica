@@ -778,12 +778,36 @@ function renderStatus(now) {
 
 function renderLoad() {
   for (const tr of tracks) {
+    /* Effetto "decodifica": simboli casuali che si trasformano in una parola */
+function hackReveal(el, word) {
+  if (el.dataset.done === word) return;       // già mostrata: non ripetere
+  el.dataset.done = word;
+  const simboli = '!<>-_/\\[]{}=+*^?#01';
+  const lettere = word.split('');
+  let frame = 0;
+  const fine = 8 + lettere.length * 4;
+  clearInterval(el._timer);
+  el._timer = setInterval(() => {
+    frame++;
+    let testo = '';
+    lettere.forEach((ch, i) => {
+      if (frame > 8 + i * 4) testo += ch;
+      else testo += simboli[Math.floor(Math.random() * simboli.length)];
+    });
+    el.textContent = testo.split('').join(' ');
+    if (frame >= fine) clearInterval(el._timer);
+  }, 50);
+}
+
+function renderLoad() {
+  for (const tr of tracks) {
     const b = document.querySelector(`[data-load="${tr.i}"]`);
     if (!b) continue;
-    if (tr.load === 'ready') { setText(b, `pronto · ${fmt(tr.buffer.duration)}`); b.className = 'ok'; }
-    else if (tr.load === 'error') { setText(b, 'errore'); b.className = 'err'; }
-    else { setText(b, 'caricamento…'); b.className = ''; }
+    if (tr.load === 'ready') { b.className = 'ok'; hackReveal(b, 'pronto'); }
+    else if (tr.load === 'error') { b.className = 'err'; hackReveal(b, 'errore'); }
+    else { setText(b, 'caricamento'); b.className = 'loading'; }
   }
+}
 }
 
 /* --- banner --- */
