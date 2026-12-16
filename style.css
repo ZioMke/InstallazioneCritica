@@ -373,7 +373,7 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
   pointer-events: none; overflow: hidden;
 }
 #egg .egg-svg {
-  width: min(57,2vw, 253px); overflow: visible;
+  width: min(52vw, 230px); overflow: visible;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .6));
   animation: egg-in .4s ease-out both, egg-shake .08s linear 3.1s 11, egg-hide .05s linear 4s forwards;
 }
