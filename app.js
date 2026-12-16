@@ -802,7 +802,7 @@ function renderLoad() {
     if (!b) continue;
     if (tr.load === 'ready') { b.className = 'ok'; hackReveal(b, 'pronto'); }
     else if (tr.load === 'error') { b.className = 'err'; hackReveal(b, 'errore'); }
-    else { setText(b, 'caricamento'); b.className = 'loading'; }
+   else { b.className = 'loading'; setText(b, Array.from({length: 6}, () => '!<>-_/[]{}=+*^?#01'[Math.floor(Math.random() * 18)]).join(' ')); }
   }
 }
 
