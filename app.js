@@ -358,7 +358,47 @@ function stopAll(dur, reason) {
   render();
   return any;
 }
+/* Riporta tutti gli audio all'inizio, senza conferma */
+async function resetAllTracks() {
+  if (!ctx) return;
+  vibrate(30);
+  showResetFlash();
+  const anyPlaying = stopAll(undefined, 'Reset');
+  if (anyPlaying) await sleep(settings.stopFade * 1000 + 150);
+  for (const t of tracks) {
+    if (t.status === 'playing') continue;   // scelto di nuovo durante l'attesa: non toccarlo
+    t.offset = 0;
+    if (t.buffer) t.status = 'never';
+  }
+  log('Reset: tutti gli audio riportati all\'inizio');
+  render();
+}
 
+/* Scritta veloce "RESET CONFERMATO" in stile hacker */
+function showResetFlash() {
+  const old = document.getElementById('reset-flash');
+  if (old) old.remove();
+  const box = document.createElement('div');
+  box.id = 'reset-flash';
+  const txt = document.createElement('div');
+  txt.className = 'rf-text';
+  box.appendChild(txt);
+  document.body.appendChild(box);
+  const frase = 'RESET CONFERMATO';
+  const simboli = '!<>-_/\\[]{}=+*^?#01';
+  let frame = 0;
+  const timer = setInterval(() => {
+    frame++;
+    let out = '';
+    for (let i = 0; i < frase.length; i++) {
+      if (frase[i] === ' ' || frame > 3 + i) out += frase[i];
+      else out += simboli[Math.floor(Math.random() * simboli.length)];
+    }
+    txt.textContent = out;
+    if (frame > 3 + frase.length) clearInterval(timer);
+  }, 40);
+  setTimeout(() => { clearInterval(timer); box.remove(); }, 1600);
+}
 /* Controllo periodico: mette davvero in pausa le tracce la cui dissolvenza in uscita è finita. */
 function housekeeping() {
   if (!ctx) return;
@@ -957,6 +997,7 @@ function bindUI() {
 
   // Impostazioni
   $('btn-settings').addEventListener('click', () => { renderSettings(); $('settings').hidden = false; });
+     $('btn-reset-all').addEventListener('click', resetAllTracks);
   $('btn-close-settings').addEventListener('click', () => { $('settings').hidden = true; render(); });
   document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
     const key = b.dataset.step;
