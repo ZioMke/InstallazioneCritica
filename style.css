@@ -408,6 +408,7 @@ input[type=range]::-moz-range-thumb { width: 36px; height: 36px; border-radius: 
   font-size: clamp(20px, 6.4vw, 36px); font-weight: 900; line-height: 1.35; letter-spacing: .03em;
   color: #39FF88;
   text-shadow: 2px 0 #FF2A6D, -2px 0 #05D9E8, 0 0 10px #000, 0 0 3px #000;
+  white-space: pre-line;
 }
 #egg.txt .egg-text { animation: egg-jitter .12s steps(2) infinite, egg-txt-flicker 6s steps(1) forwards; }
 #egg.txt::after {
