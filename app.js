@@ -16,6 +16,9 @@ const CONFIG = {
     { file: 'assets/audio/pannello2.mp3', name: 'secondo.mp3 (audio di prova)' },
     { file: 'assets/audio/pannello3.mp3', name: '3.mp3 (audio di prova)' },
   ],
+     // Passaggio automatico: a fine traccia parte il crossfade col pannello successivo,
+  // dopo l'ultimo pannello sfuma tutto (STOP). true = attivo, false = spento
+  autoAdvance: true,
   crossfadeDefault: 2.0,   // secondi
   stopFadeDefault: 2.0,    // secondi
   fadeMin: 0.5,
@@ -399,6 +402,22 @@ function showResetFlash() {
   }, 40);
   setTimeout(() => { clearInterval(timer); box.remove(); }, 1600);
 }
+/* Passaggio automatico: quando la traccia attiva sta per finire,
+   parte il crossfade col pannello successivo; dopo l'ultimo, STOP. */
+function autoAdvance() {
+  if (!CONFIG.autoAdvance || !ctx || ctx.state !== 'running' || selected === null) return;
+  const tr = tracks[selected];
+  if (tr.status !== 'playing' || tr.env.kind === 'out' || !tr.buffer) return;
+  const rimasto = tr.buffer.duration - positionOf(tr);
+  if (rimasto > settings.crossfade) return;
+  const next = tracks[selected + 1];
+  if (next && next.buffer && !next.busy) {
+    log(`Passaggio automatico: Pannello ${tr.i + 1} → Pannello ${next.i + 1}`);
+    selectPanel(next.i);
+  } else {
+    stopAll(Math.max(0.3, rimasto), 'Fine sequenza');
+  }
+}
 /* Controllo periodico: mette davvero in pausa le tracce la cui dissolvenza in uscita è finita. */
 function housekeeping() {
   if (!ctx) return;
@@ -406,6 +425,7 @@ function housekeeping() {
   for (const t of tracks) {
     if (t.status === 'playing' && t.env.kind === 'out' && now >= t.env.t0 + t.env.dur) pauseTrack(t);
   }
+   autoAdvance();
 }
 
 function setTrackVolume(i, v) {
